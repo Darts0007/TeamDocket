@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeamDocket – your team’s week at a glance</title>
+<meta name="description" content="A small, private widget for tracking who’s doing what this week. Free on Windows today. Mac, Linux, Android, iPhone and cloud sync are on the way.">
+<meta property="og:title" content="TeamDocket – your team’s week at a glance">
+<meta property="og:description" content="Free on Windows today. Mac, Linux, Android, iPhone and cloud sync are on the way.">
+<meta property="og:image" content="https://darts0007.github.io/TeamDocket/screenshots/widget-dark.png">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="site/icon.png">
+<link rel="preload" href="site/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./"><img src="site/logo-small.svg" alt="" width="24" height="24"><span translate="no">TeamDocket</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="about.html">About</a>
+    <a href="#waitlist" class="nav-cta">Join the waitlist</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="pitch">
+      <h1>Your team’s week at a glance.</h1>
+      <p class="lead">TeamDocket is a small widget that keeps track of who’s doing what this week. Mac, Linux, Android, iPhone and cloud sync are on the way.</p>
+      <form class="hero-join" id="hero-join" novalidate>
+        <label for="hero-email" class="sr">Email</label>
+        <div class="field">
+          <input id="hero-email" name="email" type="email" spellcheck="false" autocomplete="email" placeholder="you@company.com" required>
+          <button type="submit" class="btn">Join the waitlist</button>
+        </div>
+        <p class="hint" id="hero-error" role="alert"></p>
+      </form>
+      <p class="hero-done" id="hero-done" hidden tabindex="-1"><b>You’re on the list.</b> You’ll hear first when there’s something new to try.</p>
+      <p class="note">Free on Windows today. <a href="https://github.com/Darts0007/TeamDocket/releases/latest">Download for Windows</a></p>
+    </div>
+
+    <div class="demo">
+      <div class="widget" aria-label="Try TeamDocket">
+        <div class="w-bar"><img src="site/logo-small.svg" alt="" width="16" height="16"><span>TeamDocket</span></div>
+        <div class="w-week"><b id="week">Week 1</b><span id="clock"></span></div>
+        <div class="w-people" aria-label="Team members" id="people"></div>
+        <ul class="w-tasks" id="tasks"></ul>
+        <form class="w-add" id="add">
+          <label for="add-text" class="sr">Add a task</label>
+          <input id="add-text" maxlength="60" placeholder="Add task  ·  ! for urgent" autocomplete="off">
+          <span class="w-score" aria-live="polite"><b id="score">0</b>/10</span>
+        </form>
+      </div>
+      <p class="demo-hint">This is the real layout. Tick a task, switch person, or add one.</p>
+    </div>
+  </section>
+
+  <section class="tour" id="tour">
+    <h2>See it in 36 seconds</h2>
+    <p class="section-lead">Add a task, check in on each person, tick work off and get the week’s reports.</p>
+    <video class="tour-video" controls preload="none" playsinline poster="video/teamdocket-tour.jpg" width="1920" height="1080">
+      <source src="video/teamdocket-tour.mp4" type="video/mp4">
+      <a href="video/teamdocket-tour.mp4">Watch the TeamDocket tour (MP4, 36 seconds)</a>
+    </video>
+  </section>
+
+  <section class="why" id="why">
+    <h2>Built for the manager of a small team</h2>
+    <p class="section-lead">Most team apps are made for companies of hundreds. Small teams end up paying for things they never use.</p>
+    <div class="why-rows">
+      <div class="why-row">
+        <p class="why-problem">Team apps charge for every person, every month.</p>
+        <p class="why-answer"><b>Free on your desktop.</b> No seats, no trial that runs out. A paid plan is planned only for sync and phones, at one price for the whole team.</p>
+      </div>
+      <div class="why-row">
+        <p class="why-problem">They’re loaded with boards, timelines and fields you’ll never touch.</p>
+        <p class="why-answer"><b>People, tasks and the week. Nothing else.</b> What you need to see what’s left, with nothing to set up first.</p>
+      </div>
+      <div class="why-row">
+        <p class="why-problem">Your list hides in a browser tab, so you forget to look.</p>
+        <p class="why-answer"><b>It sits on your desktop.</b> A small window beside your work, always one glance away.</p>
+      </div>
+      <div class="why-row">
+        <p class="why-problem">Getting the team to use something new takes weeks.</p>
+        <p class="why-answer"><b>Type a task and press Enter.</b> No accounts, no training. Your first week is set up in minutes.</p>
+      </div>
+      <div class="why-row">
+        <p class="why-problem">Friday comes and you rebuild the week from chats and memory.</p>
+        <p class="why-answer"><b>The week is already written.</b> A score for each person and a summary ready to paste where your team talks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>Everything a small team needs, nothing it doesn’t</h2>
+    <div class="f-scroller">
+      <div class="f-steps">
+        <article class="f-step on" data-view="0">
+          <h3>Plan the week</h3>
+          <p>Each person gets their own list. Add a task, give it a day, flag what can’t wait.</p>
+          <ul><li>Due dates and times from a small calendar</li><li>Late work turns red on its own</li><li><kbd>!</kbd> for urgent, <kbd>@weekly</kbd> for chores that come back</li></ul>
+          <div class="f-inline"><img src="screenshots/site-calendar.png" alt="The due date calendar open over the task list" width="320" height="470" loading="lazy"></div>
+        </article>
+        <article class="f-step" data-view="1">
+          <h3>Break big jobs down</h3>
+          <p>Turn a task into smaller steps. It ticks itself off when the last one is done.</p>
+          <ul><li>Notes on any task, like a contact or a reference number</li><li>On hold for work that’s stuck on someone else</li><li>Your own lists beside To do and Done, like Later</li></ul>
+          <div class="f-inline"><img src="screenshots/site-group.png" alt="A task with notes and three sub-tasks, one done" width="320" height="602" loading="lazy"></div>
+        </article>
+        <article class="f-step" data-view="2">
+          <h3>Know how the week went</h3>
+          <p>Each person gets a score out of 10 for the week, worked out from rules you set.</p>
+          <ul><li>Weekly summaries for WhatsApp, Slack, Teams or email</li><li>Export to Excel with every task and sub-task</li><li>A weekly reminder so the summary isn’t forgotten</li></ul>
+          <div class="f-inline"><img src="screenshots/site-score.png" alt="The score card showing how the week’s score adds up" width="320" height="470" loading="lazy"></div>
+        </article>
+        <article class="f-step" data-view="3">
+          <h3>Find anything</h3>
+          <p>Press <kbd>Ctrl</kbd> <kbd>F</kbd> to search every task, note and sub-task, finished or not.</p>
+          <ul><li>Pin it on top of other windows, or tuck it into the tray</li><li>It stays on screen, and moves to another monitor when you drag it</li></ul>
+          <div class="f-inline"><img src="screenshots/site-search.png" alt="Search results for menu, including a sub-task" width="320" height="290" loading="lazy"></div>
+        </article>
+        <article class="f-step" data-view="4">
+          <h3>Make it yours</h3>
+          <p>7 themes, 7 fonts and sizes up to 200%, sharp on 4K screens.</p>
+          <ul><li>Dark, Terminal, Notebook, Retro 70s, see-through, or your own colours</li><li>Private: your board stays on your computer, with one-click backups</li></ul>
+          <div class="f-inline"><div class="f-fan"><img src="screenshots/site-theme-terminal.png" alt="The Terminal theme" width="320" height="540" loading="lazy"><img src="screenshots/site-theme-notebook.png" alt="The Notebook theme" width="320" height="480" loading="lazy"><img src="screenshots/site-theme-retro.png" alt="The Retro 70s theme" width="320" height="488" loading="lazy"></div></div>
+        </article>
+      </div>
+      <div class="f-stage" aria-hidden="true">
+        <div class="f-view on"><img src="screenshots/site-calendar.png" alt="" width="320" height="470" loading="lazy"></div>
+        <div class="f-view"><img src="screenshots/site-group.png" alt="" width="320" height="602" loading="lazy"></div>
+        <div class="f-view"><img src="screenshots/site-score.png" alt="" width="320" height="470" loading="lazy"></div>
+        <div class="f-view"><img src="screenshots/site-search.png" alt="" width="320" height="290" loading="lazy"></div>
+        <div class="f-view"><div class="f-fan"><img src="screenshots/site-theme-terminal.png" alt="" width="320" height="540" loading="lazy"><img src="screenshots/site-theme-notebook.png" alt="" width="320" height="480" loading="lazy"><img src="screenshots/site-theme-retro.png" alt="" width="320" height="488" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="all" id="all-features">
+    <h2>Everything in TeamDocket</h2>
+    <p class="section-lead">All of this is in the free Windows app today.</p>
+    <div class="all-grid">
+      <div class="all-group">
+        <h3>On your desktop</h3>
+        <ul><li>A small window that sits beside your work</li><li>Pin it on top, or lock it in place</li><li>Hides to the tray and comes back after Show Desktop</li><li>Grows with its content and never leaves the screen</li><li>Sizes itself up on 1440p and 4K screens</li></ul>
+      </div>
+      <div class="all-group">
+        <h3>Tasks</h3>
+        <ul><li>Type and press Enter to add</li><li><kbd>!</kbd> for urgent, <kbd>@fri</kbd> for a due day, <kbd>@weekly</kbd> to repeat</li><li>Due dates and times from a small calendar</li><li>Overdue work stays on top, in red</li><li>Notes and sub-tasks on any task</li><li>Groups that finish themselves</li><li>Drag to reorder, undo a delete</li></ul>
+      </div>
+      <div class="all-group">
+        <h3>Your team</h3>
+        <ul><li>A list for each person, with their own icon</li><li>Hand a task to someone else, notes and all</li><li>On hold, with the reason, for work stuck on others</li><li>Work carried over shows how many weeks it’s waited</li><li>Up to 5 extra lists, like Later or Ideas</li></ul>
+      </div>
+      <div class="all-group">
+        <h3>The week</h3>
+        <ul><li>A score out of 10 for each person</li><li>You set the points for late, overdue and urgent work</li><li>See what’s needed to reach 10/10</li><li>The last 8 weeks at a glance</li><li>Weeks that start Monday, Sunday or Saturday</li></ul>
+      </div>
+      <div class="all-group">
+        <h3>Weekly summaries</h3>
+        <ul><li>One message per person, ready to paste</li><li>Formats for WhatsApp, Slack, Teams, Discord or email</li><li>Team score and an 8-week trend</li><li>Tick off work right from the summary</li><li>Your own headings and sections</li></ul>
+      </div>
+      <div class="all-group">
+        <h3>Reminders</h3>
+        <ul><li>Before a task is due</li><li>A morning summary</li><li>Before the week closes</li></ul>
+      </div>
+      <div class="all-group">
+        <h3>Make it yours</h3>
+        <ul><li>7 themes and your own colours</li><li>7 fonts, sizes from 90% to 200%</li><li>5 finish sounds, or silence</li><li>Turn the score or the summaries off</li></ul>
+      </div>
+      <div class="all-group">
+        <h3>Your data</h3>
+        <ul><li>Stays on your computer, works offline</li><li>No account. Nothing about your board is ever sent</li><li>Backup and restore in one click</li><li>Export everything to Excel</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap" id="roadmap">
+    <h2>Where TeamDocket is going</h2>
+    <p class="section-lead">No dates yet. The waitlist decides what gets built first.</p>
+
+
+    <ol class="stages">
+      <li class="stage done">
+        <span class="st-when">Out now</span>
+        <h3>TeamDocket for Windows</h3>
+        <p>The desktop widget, free. Everything in the features list above.</p>
+      </li>
+      <li class="stage">
+        <span class="st-when">Next</span>
+        <h3>Mac and Linux</h3>
+        <p>The same widget on every desktop, so the whole team can use it whatever they work on.</p>
+      </li>
+      <li class="stage">
+        <span class="st-when">Then</span>
+        <h3>Cloud sync</h3>
+        <p>Your board on all your devices, kept in step automatically. Optional, so offline use stays free.</p>
+      </li>
+      <li class="stage">
+        <span class="st-when">Then</span>
+        <h3>Team accounts</h3>
+        <p>Everyone ticks off their own work, and you see the whole team update live.</p>
+      </li>
+      <li class="stage">
+        <span class="st-when">Later</span>
+        <h3>Android and iPhone</h3>
+        <p>Check your tasks and tick them off from your phone, with reminders when work is due.</p>
+      </li>
+    </ol>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="plan-sub">Today, and it stays free</p>
+        <ul>
+          <li>Everything in TeamDocket above</li>
+          <li>Windows now, Mac and Linux next</li>
+          <li>Works offline with no account</li>
+        </ul>
+      </div>
+      <div class="plan plan-team">
+        <h3>Team plan</h3>
+        <p class="plan-sub">Planned. Price not set yet</p>
+        <ul>
+          <li>Cloud sync across your computers</li>
+          <li>Each person updates their own tasks</li>
+          <li>Android and iPhone apps with reminders</li>
+          <li>See your team’s changes as they happen</li>
+          <li>Full history beyond 8 weeks</li>
+          <li>One flat price for the whole team, not per person</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="join-section" id="waitlist">
+    <div class="join-copy">
+      <h2>Join the waitlist</h2>
+      <p>Be first to try each new platform and cloud sync. Founding members get a lower price on the team plan.</p>
+    </div>
+
+    <form id="join" class="join" novalidate>
+      <div class="step" id="step-form">
+        <label for="email" class="q-label">Email</label>
+        <input id="email" name="email" type="email" spellcheck="false" autocomplete="email" placeholder="you@company.com" required>
+        <p class="hint" id="email-error" role="alert"></p>
+        <fieldset class="optional">
+          <legend>Optional, helps decide what gets built first</legend>
+        <div class="q">
+          <span class="q-label" id="q-devices">Where would you use it? Pick any</span>
+          <div class="chips">
+            <label><input type="checkbox" name="devices" value="Windows"><span>Windows</span></label>
+            <label><input type="checkbox" name="devices" value="Mac"><span>Mac</span></label>
+            <label><input type="checkbox" name="devices" value="Linux"><span>Linux</span></label>
+            <label><input type="checkbox" name="devices" value="Android"><span>Android</span></label>
+            <label><input type="checkbox" name="devices" value="iOS"><span>iPhone</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label" id="q-size">Team size</span>
+          <div class="chips" role="radiogroup" aria-labelledby="q-size">
+            <label><input type="radio" name="size" value="Just me"><span>Just me</span></label>
+            <label><input type="radio" name="size" value="2-5"><span>2–5</span></label>
+            <label><input type="radio" name="size" value="6-15"><span>6–15</span></label>
+            <label><input type="radio" name="size" value="15+"><span>15+</span></label>
+          </div>
+        </div>
+        </fieldset>
+        <button type="submit" class="btn wide">Join the waitlist</button>
+        <p class="hint" id="more-error" role="alert"></p>
+        <p class="note">One email when there’s something to try. Never shared.</p>
+      </div>
+
+      <div class="step done" id="step-done" hidden tabindex="-1">
+        <p class="done-title">You’re on the list.</p>
+        <p>You’ll hear first when there’s something new to try. Until then, the Windows app is free.</p>
+        <a class="btn ghost" href="https://github.com/Darts0007/TeamDocket/releases/latest">Download for Windows</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details>
+      <summary>Who makes TeamDocket?</summary>
+      <p>One person: a manager of a small team who built the app they couldn’t find. <a href="about.html">Read the story</a>. Every question and idea reaches the person who builds it, through <a href="https://github.com/Darts0007/TeamDocket/issues">GitHub issues</a>.</p>
+    </details>
+    <details>
+      <summary>Is TeamDocket free?</summary>
+      <p>Yes. The Windows app is free, works offline and needs no account. The plan is to keep the apps free and charge only for cloud sync and team accounts.</p>
+    </details>
+    <details>
+      <summary>What will the paid plan cost?</summary>
+      <p>It isn’t decided yet. People on the waitlist will get a founding-member discount.</p>
+    </details>
+    <details>
+      <summary>When will Mac, Linux and the phone apps be ready?</summary>
+      <p>There are no dates yet. The roadmap above shows the order, and the waitlist answers decide what comes first.</p>
+    </details>
+    <details>
+      <summary>Where is my data kept?</summary>
+      <p>Today, only on your computer. When cloud sync arrives it will be optional, and the offline app keeps working without it.</p>
+    </details>
+    <details>
+      <summary>What happens to my email?</summary>
+      <p>It’s used only to tell you about TeamDocket, and never shared or sold. Your answers are stored in a private Google Form. To be removed, reply to any email or open an issue on GitHub.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Made by <a href="https://github.com/Darts0007">Darts0007</a></span>
+  <span class="foot-links"><a href="about.html">About</a><a href="https://github.com/Darts0007/TeamDocket/issues">Feedback</a><a href="https://github.com/Darts0007/TeamDocket/releases">Releases</a></span>
+</footer>
+
+<script src="site/site.js"></script>
+</body>
+</html>
